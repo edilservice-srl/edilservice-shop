@@ -177,7 +177,7 @@ footer .strip{height:6px;background:var(--grad)}
 </div></section>
 
 <section class="band" id="reparti"><div class="wrap">
-  <h2>Reparti</h2><p class="sub">Scegli un reparto per vedere tutti gli articoli disponibili.</p>
+  <h2>Reparti</h2><p class="sub">Scegli un reparto per sfogliare gli articoli con foto. Con la ricerca trovi tutto il magazzino.</p>
   <div class="cats" id="cats"></div>
 </div></section>
 
@@ -225,6 +225,10 @@ const CONFIG={
   email:'edil.service2k18@gmail.com', // email per gli ordini
   immagini:'img/'         // cartella delle foto esportate da LibertyCommerce
 };
+/* foto indicate nel catalogo ma non trovate dai fornitori */
+const SENZA=new Set("a/13686.jpg a/22090.jpg a/23524.jpg a/23568.jpg a/25394.jpg a/43516.jpg a/65212.jpg c/02401.jpg c/04729.jpg c/06525.jpg c/06857.jpg c/07150.jpg c/08742.jpg c/08798.jpg c/12358.jpg c/12360.jpg c/13724.jpg c/14018.jpg c/14020.jpg c/14022.jpg c/14604.jpg c/14850.jpg c/14972.jpg c/15016.jpg c/15247.jpg c/15526.jpg c/17580.jpg c/18120.jpg c/18280.jpg c/18500.jpg c/18764.jpg c/19060.jpg c/19078.jpg c/19600.jpg c/19733.jpg c/21742.jpg c/21748.jpg c/21908.jpg c/21946.jpg c/22356.jpg c/22404.jpg c/22600.jpg c/37376.jpg c/38202.jpg c/42000.jpg c/42198.jpg c/42740.jpg c/43529.jpg c/45778.jpg c/45816.jpg c/46062.jpg c/46081.jpg c/46090.jpg c/46248.jpg c/46276.jpg c/46284.jpg c/46314.jpg c/46326.jpg c/46650.jpg c/46652.jpg c/49080.jpg c/51772.jpg c/51918.jpg c/52440.jpg c/52908.jpg c/53312.jpg c/53460.jpg c/53720.jpg c/53722.jpg c/53730.jpg c/53738.jpg c/54394.jpg c/66112.jpg c/67314.jpg c/69964.jpg c/69966.jpg c/69980.jpg c/69984.jpg c/70136.jpg c/70648.jpg c/70668.jpg c/70674.jpg c/71126.jpg c/71205.jpg c/71318.jpg c/74052.jpg c/75248.jpg c/75530.jpg c/75712.jpg c/82412.jpg c/83501.jpg c/83896.jpg".split(' '));
+/* un articolo ha la foto solo se il file esiste davvero sul sito */
+const foto=it=>/^[ca]\//.test(it[7])&&!SENZA.has(it[7]);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
@@ -233,29 +237,30 @@ let D=null,cart={},cur={c:-1,s:-1,q:'',sort:'n',shown:24},imgOK=true;
 try{cart=JSON.parse(localStorage.getItem('es_cart')||'{}')}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('es_cart',JSON.stringify(cart))}catch(e){}};
 const icon=c=>`<svg aria-hidden="true"><use href="#i${c}"/></svg>`;
-const pic=it=>it[7]&&imgOK?`<img loading="lazy" alt="" src="${esc(CONFIG.immagini+it[7])}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'${icon(it[2]).replace(/"/g,'&quot;')}'}))">`:icon(it[2]);
+const pic=it=>foto(it)&&imgOK?`<img loading="lazy" alt="" src="${esc(CONFIG.immagini+it[7])}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'${icon(it[2]).replace(/"/g,'&quot;')}'}))">`:icon(it[2]);
 const unit=u=>u&&u.toLowerCase()!=='pz'?` <small>al ${esc(u.toLowerCase())}</small>`:'';
 function card(i){const it=D.items[i],inC=cart[it[0]];
   return `<article class="card"><button class="ph" data-open="${i}" aria-label="Dettagli ${esc(it[1])}">${pic(it)}</button>
   <div class="b"><h3 data-open="${i}">${esc(it[1])}</h3><div class="meta">${esc(D.subs[it[3]][1])}${it[8]?' · '+esc(it[8]):''}</div>
   <div class="av${it[6]?' w':''}">${it[6]?'Ultimi pezzi':'Disponibile'}</div>
   <div class="row"><span class="price">${eur(it[4])}${unit(it[5])}</span><button class="add${inC?' done':''}" data-add="${i}">${inC?'✓ '+inC.q:'Aggiungi'}</button></div></div></article>`}
-function cats(){const n=[0,0,0,0,0,0];D.items.forEach(x=>n[x[2]]++);
+function cats(){const n=[0,0,0,0,0,0];D.items.forEach(x=>{if(foto(x))n[x[2]]++});
   $('#cats').innerHTML=D.cats.map((c,i)=>`<button class="cat" data-cat="${i}">${icon(i)}<strong>${esc(c)}</strong><span>${n[i].toLocaleString('it-IT')} articoli</span></button>`).join('');
   $('#dep').innerHTML='<option value="-1">Tutti i reparti</option>'+D.cats.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function filtered(){const w=norm(cur.q).split(/\s+/).filter(Boolean);
-  let r=[];D.items.forEach((x,i)=>{if(cur.c>=0&&x[2]!==cur.c)return;if(cur.s>=0&&x[3]!==cur.s)return;
+  let r=[];D.items.forEach((x,i)=>{if(!w.length&&!foto(x))return; /* senza foto: solo con la ricerca */
+    if(cur.c>=0&&x[2]!==cur.c)return;if(cur.s>=0&&x[3]!==cur.s)return;
     if(w.length){const h=x._h||(x._h=norm(x[1]+' '+x[0]+' '+x[8]+' '+D.subs[x[3]][1]));if(!w.every(t=>h.includes(t)))return}r.push(i)});
   if(cur.sort==='pa')r.sort((a,b)=>D.items[a][4]-D.items[b][4]);
   if(cur.sort==='pd')r.sort((a,b)=>D.items[b][4]-D.items[a][4]);
   return r}
 function render(){const r=filtered();
   $('#catTitle').textContent=cur.c>=0?D.cats[cur.c]:'Catalogo';
-  if(cur.c>=0){const ss=[];D.subs.forEach((s,i)=>{if(s[0]===cur.c)ss.push(i)});ss.sort((a,b)=>D.subs[a][1].localeCompare(D.subs[b][1]));
+  if(cur.c>=0){const ss=[],tutti=!!cur.q.trim(),vis=new Set(D.items.filter(x=>tutti||foto(x)).map(x=>x[3]));D.subs.forEach((s,i)=>{if(s[0]===cur.c&&(vis.has(i)||cur.s===i))ss.push(i)});ss.sort((a,b)=>D.subs[a][1].localeCompare(D.subs[b][1]));
     $('#chips').innerHTML=`<button class="chip${cur.s<0?' on':''}" data-sub="-1">Tutto</button>`+ss.map(i=>`<button class="chip${cur.s===i?' on':''}" data-sub="${i}">${esc(D.subs[i][1])}</button>`).join('');$('#chips').hidden=false}
   else{$('#chips').innerHTML='';$('#chips').hidden=true}
-  $('#count').textContent=r.length.toLocaleString('it-IT')+(r.length===1?' articolo':' articoli');
+  $('#count').textContent=r.length.toLocaleString('it-IT')+(r.length===1?' articolo':' articoli')+(cur.q.trim()?'':' con foto. Usa la ricerca per trovare anche tutti gli altri.');
   $('#list').innerHTML=r.length?r.slice(0,cur.shown).map(card).join(''):`<p class="empty">Nessun articolo trovato. Prova con un'altra parola o chiamaci: se non è online, spesso lo ordiniamo in pochi giorni.</p>`;
   $('#more').hidden=r.length<=cur.shown}
 function go(c,s){cur.c=c;cur.s=s??-1;cur.shown=24;$('#dep').value=c;render();
@@ -340,7 +345,11 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;
   /* senza cartella immagini online, mostra le icone di reparto */
   if(!CONFIG.immagini)imgOK=false;
   $('#nItems').textContent=D.items.length.toLocaleString('it-IT');cats();
-  $('#vet').innerHTML=D.vetrina.map(card).join('');render();refreshBadges();fromHash()})
+  /* vetrina: solo articoli con foto, i mancanti sostituiti da articoli simili dello stesso reparto */
+  const vt=D.vetrina.filter(i=>foto(D.items[i]));
+  D.vetrina.filter(i=>!foto(D.items[i])).forEach(i=>{const a=D.items[i];let b=-1;
+    D.items.forEach((x,j)=>{if(foto(x)&&x[2]===a[2]&&x[4]>=30&&x[4]<=500&&!vt.includes(j)&&(b<0||Math.abs(x[4]-a[4])<Math.abs(D.items[b][4]-a[4])))b=j});if(b>=0)vt.push(b)});
+  $('#vet').innerHTML=vt.map(card).join('');render();refreshBadges();fromHash()})
  .catch(()=>{$('#list').innerHTML='<p class="empty">Catalogo non disponibile al momento. Riprova tra poco.</p>'});
 }
 </script>
