@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EDILSERVICE Shop</title>
+<title>EDILSERVICE srl | Ferramenta ed edilizia a Magliano Sabina</title>
+<meta name="description" content="Il negozio di via Madonna Grande a Magliano Sabina, anche online: ferramenta, materiale edile, idraulica, elettrico, colori e giardino.">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:url" content="https://edilservice-srl.github.io/edilservice-shop/">
+<meta property="og:title" content="EDILSERVICE srl, Magliano Sabina">
+<meta property="og:description" content="Il tuo negozio di via Madonna Grande, anche online. Ordini dal telefono, ritiri in negozio.">
+<meta property="og:image" content="https://edilservice-srl.github.io/edilservice-shop/facciata.jpg"><meta property="og:image:width" content="1400"><meta property="og:image:height" content="696">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%230098f0'/%3E%3Cstop offset='.5' stop-color='%2316b27a'/%3E%3Cstop offset='1' stop-color='%23e8e400'/%3E%3C/linearGradient%3E%3Cpath d='M50 8 88 30v50L50 102 12 80V30Z M14 31l36 21 36-21M50 52v48' fill='none' stroke='url(%23g)' stroke-width='11' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: bottega di paese seria e ordinata, parla chiaro come al banco.
    IDEA: il magazzino EDILSERVICE: scaffali di cubi-colli, ognuno un reparto.
-   PICTURE: pila isometrica di cubi nel gradiente del logo, azzurro > verde > giallo.
+   PICTURE: le foto vere del negozio di via Madonna Grande, fuori e dentro.
    COLOUR and TYPE: bianco dominante, grafite #2f3439, gradiente del logo come accento; Montserrat 800 + Inter.
    LAYOUT: barra con logo e carrello, banda di ricerca con cubi, reparti, vetrina, catalogo, footer. */
 :root{color-scheme:light dark;
@@ -42,14 +48,22 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .cartbtn b{background:var(--grad);color:#10261a;border-radius:20px;padding:0 8px;font-size:13px;min-width:24px;text-align:center}
 /* hero */
 .hero{background:var(--soft);border-bottom:1px solid var(--line)}
-.herogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
 .hero p.lead{font-size:17px;color:var(--mute);max-width:52ch;margin:0 0 22px}
 .search{display:flex;background:var(--bg);border:2px solid var(--ink);border-radius:14px;overflow:hidden;max-width:620px}
 .search input{flex:1;border:0;padding:14px 16px;font-size:17px;background:transparent;outline:none}
 .search button{border:0;background:var(--grad);color:#10261a;font-weight:700;padding:0 22px}
 .perks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
 .perks li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--grad);margin-right:8px;vertical-align:1px}
-.stack3d{width:100%;max-width:440px;justify-self:end;aspect-ratio:1/0.9}
+.shopfig{margin:0;position:relative;border-radius:20px;overflow:hidden}
+.shopfig img{display:block;width:100%;height:auto}
+.shopfig figcaption a{position:absolute;left:12px;top:12px;background:#fff;color:#2f3439;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px;text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.tile{position:relative;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.tile span{position:absolute;left:10px;bottom:10px;background:#fff;color:#2f3439;font-weight:600;font-size:15px;padding:7px 12px;border-radius:10px}
+.dove{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.acts .big.big{margin:0;padding:0 10px;text-align:center}
 /* reparti */
 .cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:18px}
 .cat{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);text-align:left;transition:transform .15s,border-color .15s}
@@ -127,7 +141,7 @@ footer p{margin:0;font-size:15px;color:#c3cbd0}
 footer .strip{height:6px;background:var(--grad)}
 .demo{font-size:13px;color:#9aa5ad;margin-top:24px}
 @media(max-width:900px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.bar nav{display:none}.cartbtn{margin-left:auto}}
-@media(max-width:600px){.herogrid{grid-template-columns:1fr}.stack3d{order:-1;max-width:220px;justify-self:center}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .b{padding:10px}.price{font-size:17px}.add{padding:0 10px}.mgrid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.brand span.t{font-size:16px}.search button{padding:0 14px}}
+@media(max-width:600px){.shopfig figcaption a.via{position:static;display:block;border-radius:0;background:var(--ink);color:var(--bg);padding:12px 20px}.herogrid{grid-template-columns:1fr}.herogrid{gap:20px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile span{left:6px;bottom:6px;font-size:13px;padding:6px 9px}.shopfig{order:-1;border-radius:0;margin:calc(-1*clamp(28px,4vw,56px)) calc(-1*max(5vw,16px)) 0}.dove,.acts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .b{padding:10px}.price{font-size:17px}.add{padding:0 10px}.mgrid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.brand span.t{font-size:16px}.search button{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -146,39 +160,29 @@ footer .strip{height:6px;background:var(--grad)}
 
 <header><div class="bar">
   <a class="brand" href="#top" aria-label="EDILSERVICE, inizio"><svg><use href="#cube"/></svg><span class="t">EDILSERVICE <small>srl</small></span></a>
-  <nav aria-label="Sezioni"><a href="#reparti">Reparti</a><a href="#vetrina">Offerte</a><a href="#catalogo">Catalogo</a><a href="#contatti">Contatti</a></nav>
+  <nav aria-label="Sezioni"><a href="#reparti">Reparti</a><a href="#vetrina">Offerte</a><a href="#catalogo">Catalogo</a><a href="#dove">Dove siamo</a></nav>
   <button class="cartbtn" id="openCart" aria-label="Apri il carrello">Carrello <b id="cartCount">0</b></button>
 </div></header>
 
 <main id="top">
 <section class="hero band"><div class="wrap herogrid">
   <div>
-    <h1>Tutto per costruire, riparare e colorare. Ordini online, ritiri in negozio.</h1>
-    <p class="lead">Ferramenta, materiale edile, idraulica, elettrico, colori e giardino a Magliano Sabina. Vedi solo articoli disponibili a magazzino, con prezzi IVA inclusa.</p>
+    <h1>Il negozio di Magliano Sabina, adesso anche online.</h1>
+    <p class="lead">Siamo sempre noi, in via Madonna Grande. Scegli dal telefono ferramenta, materiale edile, idraulica, elettrico, colori e giardino, poi passa a ritirare. Prezzi IVA inclusa.</p>
     <form class="search" id="heroSearch" role="search"><input id="heroQ" type="search" placeholder="Cerca: cemento, silicone, rubinetto…" aria-label="Cerca un articolo"><button type="submit">Cerca</button></form>
     <ul class="perks"><li>Ritiro in negozio gratuito</li><li>Consegna in zona su preventivo</li><li><span id="nItems">—</span> articoli disponibili</li></ul>
   </div>
-  <svg class="stack3d" viewBox="0 0 440 396" role="img" aria-label="Colli del magazzino EDILSERVICE impilati">
-    <defs>
-      <linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc4ff"/><stop offset="1" stop-color="#3fd29a"/></linearGradient>
-      <linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0098f0"/><stop offset="1" stop-color="#0a78c2"/></linearGradient>
-      <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16b27a"/><stop offset="1" stop-color="#0f8f60"/></linearGradient>
-      <linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8ec5a"/><stop offset="1" stop-color="#f4f04a"/></linearGradient>
-      <linearGradient id="l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fc85a"/><stop offset="1" stop-color="#3ea84a"/></linearGradient>
-      <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e000"/><stop offset="1" stop-color="#b9bf00"/></linearGradient>
-      <g id="bx1"><path d="M0-40 70 0 0 40-70 0Z" fill="url(#t1)"/><path d="M-70 0 0 40v80l-70-40Z" fill="url(#l1)"/><path d="M70 0 0 40v80l70-40Z" fill="url(#r1)"/><path d="M-70 0 0-40 70 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></g>
-      <g id="bx2"><path d="M0-40 70 0 0 40-70 0Z" fill="url(#t2)"/><path d="M-70 0 0 40v80l-70-40Z" fill="url(#l2)"/><path d="M70 0 0 40v80l70-40Z" fill="url(#r2)"/><path d="M-70 0 0-40 70 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></g>
-    </defs>
-    <ellipse cx="220" cy="350" rx="190" ry="34" fill="#2f3439" opacity=".12"/>
-    <use href="#bx1" x="150" y="230"/><use href="#bx2" x="290" y="230"/><use href="#bx2" x="220" y="270"/>
-    <use href="#bx1" x="220" y="190"/>
-    <use href="#bx2" x="220" y="110"/>
-  </svg>
+  <figure class="shopfig"><img src="facciata.jpg" width="1400" height="696" alt="Il negozio EDILSERVICE visto dal piazzale: edificio a due piani color mattone, magazzino e pallet di tegole"><figcaption><a class="via" href="https://www.google.com/maps/search/?api=1&amp;query=EDILSERVICE%20SRL%20Magliano%20Sabina&amp;query_place_id=ChIJ6b6oPqkZLxMR5P6CrFduxf0" target="_blank" rel="noopener">Via Madonna Grande 2, Magliano Sabina</a></figcaption></figure>
 </div></section>
 
 <section class="band" id="reparti"><div class="wrap">
   <h2>Reparti</h2><p class="sub">Scegli un reparto per sfogliare gli articoli con foto. Con la ricerca trovi tutto il magazzino.</p>
   <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="band" id="negozio" style="padding-top:0"><div class="wrap">
+  <h2>Entra in negozio</h2><p class="sub">Gli scaffali che conosci. Tocca una foto per vedere gli articoli.</p>
+  <div class="tiles"><button class="tile" data-tile="1" data-tsub=""><img loading="lazy" src="foto-ferramenta.jpg" width="800" height="600" alt="Pareti di utensili a mano ed elettroutensili" onerror="this.parentNode.remove()"><span>Utensili</span></button><button class="tile" data-tile="4" data-tsub=""><img loading="lazy" src="foto-colori.jpg" width="800" height="600" alt="Il banco colori con pitture e smalti" onerror="this.parentNode.remove()"><span>Colori</span></button><button class="tile" data-tile="3" data-tsub=""><img loading="lazy" src="foto-elettrico.jpg" width="800" height="600" alt="Scaffali di materiale elettrico" onerror="this.parentNode.remove()"><span>Elettrico</span></button><button class="tile" data-tile="0" data-tsub="Cartongesso"><img loading="lazy" src="foto-cartongesso.jpg" width="800" height="600" alt="Espositore per il cartongesso" onerror="this.parentNode.remove()"><span>Cartongesso</span></button><button class="tile" data-tile="1" data-tsub="Schiuma e Silicone"><img loading="lazy" src="foto-sigillanti.jpg" width="800" height="600" alt="Scaffali di siliconi, schiume e prodotti chimici" onerror="this.parentNode.remove()"><span>Schiume e siliconi</span></button><button class="tile" data-tile="5" data-tsub=""><img loading="lazy" src="foto-giardino.jpg" width="800" height="600" alt="Manici, tubi e attrezzi da giardino" onerror="this.parentNode.remove()"><span>Giardino</span></button></div>
 </div></section>
 
 <section class="band" id="vetrina" style="background:var(--soft)"><div class="wrap">
@@ -198,10 +202,15 @@ footer .strip{height:6px;background:var(--grad)}
   <div class="grid" id="list"></div>
   <button class="more" id="more" hidden>Mostra altri articoli</button>
 </div></section>
+
+<section class="band" id="dove" style="background:var(--soft)"><div class="wrap dove">
+  <div><h2>Ci trovi qui</h2><p class="sub">Via Madonna Grande 2, 02046 Magliano Sabina (RI).<br>Lun-Ven 07:00-13:00 e 14:30-19:00, sabato 07:00-13:00.</p></div>
+  <div class="acts"><a class="big" href="https://www.google.com/maps/search/?api=1&amp;query=EDILSERVICE%20SRL%20Magliano%20Sabina&amp;query_place_id=ChIJ6b6oPqkZLxMR5P6CrFduxf0" target="_blank" rel="noopener">Portami in negozio</a><a class="big dark" href="tel:+39074491506">Chiama 0744 91506</a><a class="big dark" href="https://wa.me/393283853585" target="_blank" rel="noopener">Scrivi su WhatsApp</a></div>
+</div></section>
 </main>
 
 <footer id="contatti"><div class="strip"></div><div class="band"><div class="wrap">
-  <div><h3>EDILSERVICE srl</h3><p>Magliano Sabina (RI)<br>P. IVA 01175640570<br>WhatsApp <a style="color:#fff" href="https://wa.me/393283853585">328 3853585</a><br><a style="color:#fff" href="mailto:edil.service2k18@gmail.com">edil.service2k18@gmail.com</a></p></div>
+  <div><h3>EDILSERVICE srl</h3><p>Via Madonna Grande 2<br>02046 Magliano Sabina (RI)<br>P. IVA 01175640570<br>Telefono <a style="color:#fff" href="tel:+39074491506">0744 91506</a><br>WhatsApp <a style="color:#fff" href="https://wa.me/393283853585">328 3853585</a><br><a style="color:#fff" href="mailto:edil.service2k18@gmail.com">edil.service2k18@gmail.com</a></p></div>
   <div><h3>Orari negozio</h3><p>Lun-Ven 07:00-13:00 e 14:30-19:00<br>Sabato 07:00-13:00</p></div>
   <div><h3>Come funziona</h3><p>Scegli gli articoli, invia l'ordine su WhatsApp o per email. Ti confermiamo disponibilità e, se serve, il costo della consegna. Paghi al ritiro o alla consegna.</p></div>
 </div><p class="wrap demo">Prezzi IVA inclusa, aggiornati all'ultimo caricamento del magazzino. Le foto sono indicative.</p></div></footer>
@@ -313,6 +322,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,.ph,h3,
   if(d.add!==undefined)add(+d.add);
   else if(d.open!==undefined)openItem(+d.open);
   else if(d.cat!==undefined)go(+d.cat);
+  else if(d.tile!==undefined){if(!D)return;cur.q='';$('#q').value='';go(+d.tile,d.tsub?D.subs.findIndex(x=>x[0]===+d.tile&&x[1]===d.tsub):-1)}
   else if(d.sub!==undefined){cur.s=+d.sub;cur.shown=24;render()}
   else if(d.madd!==undefined){add(+d.madd,Math.max(1,parseInt($('#mq').value)||1));closeAll()}
   else if(d.mq!==undefined){const m=$('#mq');m.value=Math.max(1,(parseInt(m.value)||1)+ +d.mq)}
