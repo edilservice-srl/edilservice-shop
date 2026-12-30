@@ -2,7 +2,7 @@ name: Scarica immagini fornitori
 on:
   push:
     branches: [main]
-    paths: [data.json]
+    paths: [data.json, foto.zip]
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,6 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Apri il pacchetto foto.zip
+        run: |
+          if [ -f foto.zip ]; then
+            unzip -o -q foto.zip 'img/*' -d .
+            git rm -q --cached foto.zip
+            rm -f foto.zip
+          fi
       - name: Scarica foto fornitori
         run: |
           python3 - <<'EOF'
