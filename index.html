@@ -252,7 +252,7 @@ const unit=u=>u&&u.toLowerCase()!=='pz'?` <small>al ${esc(u.toLowerCase())}</sma
 function card(i){const it=D.items[i],inC=cart[it[0]];
   return `<article class="card"><button class="ph" data-open="${i}" aria-label="Dettagli ${esc(it[1])}">${pic(it)}</button>
   <div class="b"><h3 data-open="${i}">${esc(it[1])}</h3><div class="meta">${esc(D.subs[it[3]][1])}${it[8]?' · '+esc(it[8]):''}</div>
-  <div class="av${it[6]?' w':''}">${it[6]?'Ultimi pezzi':'Disponibile'}</div>
+  <div class="av${it[6]?' w':''}">${it[6]===2?'Su ordinazione':it[6]?'Ultimi pezzi':'Disponibile'}</div>
   <div class="row"><span class="price">${eur(it[4])}${unit(it[5])}</span><button class="add${inC?' done':''}" data-add="${i}">${inC?'✓ '+inC.q:'Aggiungi'}</button></div></div></article>`}
 function cats(){const n=[0,0,0,0,0,0];D.items.forEach(x=>{if(foto(x))n[x[2]]++});
   $('#cats').innerHTML=D.cats.map((c,i)=>`<button class="cat" data-cat="${i}">${icon(i)}<strong>${esc(c)}</strong><span>${n[i].toLocaleString('it-IT')} articoli</span></button>`).join('');
@@ -282,7 +282,7 @@ const total=()=>Object.values(cart).reduce((a,b)=>a+b.q*b.p,0);
 function refreshBadges(){$('#cartCount').textContent=count();
   document.querySelectorAll('[data-add]').forEach(b=>{const it=D.items[+b.dataset.add],c=cart[it[0]];b.classList.toggle('done',!!c);b.textContent=c?'✓ '+c.q:'Aggiungi'})}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
-function add(i,q=1){const it=D.items[i],k=it[0];cart[k]=cart[k]||{n:it[1],p:it[4],u:it[5],q:0};cart[k].q+=q;save();refreshBadges();toast('Aggiunto: '+it[1].slice(0,40))}
+function add(i,q=1){const it=D.items[i],k=it[0];cart[k]=cart[k]||{n:it[1]+(it[6]===2?' [su ordinazione]':''),p:it[4],u:it[5],q:0};cart[k].q+=q;save();refreshBadges();toast('Aggiunto: '+it[1].slice(0,40))}
 let step='cart';
 function drawCart(){const ks=Object.keys(cart);
   if(step==='cart'){$('#dTitle').textContent='Il tuo carrello';
@@ -314,7 +314,7 @@ function openItem(i){const it=D.items[i];
   $('#modal').innerHTML=`<div style="display:flex;justify-content:flex-end"><button class="x" data-close aria-label="Chiudi">×</button></div><div class="mgrid"><div class="ph" id="zoom" title="Tocca per ingrandire">${pic(it)}</div>
   <div><div class="meta">${esc(D.cats[it[2]])} › ${esc(D.subs[it[3]][1])}</div><h3 id="mName">${esc(it[1])}</h3>
   ${it[8]?`<p class="meta">Marca: ${esc(it[8])}</p>`:''}<p class="meta">Codice articolo: ${esc(it[0])}</p>
-  <p class="av${it[6]?' w':''}">${it[6]?'Ultimi pezzi disponibili':'Disponibile in negozio'}</p>
+  <p class="av${it[6]?' w':''}">${it[6]===2?'Su ordinazione: ti confermiamo i tempi':it[6]?'Ultimi pezzi disponibili':'Disponibile in negozio'}</p>
   <p class="price" style="font-size:30px;margin:16px 0">${eur(it[4])}${unit(it[5])}</p><p class="note">IVA inclusa</p>
   <div style="display:flex;gap:10px;align-items:center;margin-top:12px"><div class="qty"><button data-mq="-1" aria-label="Meno">−</button><input id="mq" inputmode="numeric" value="1" aria-label="Quantità"><button data-mq="1" aria-label="Più">+</button></div>
   <button class="big" style="flex:1" data-madd="${i}">Aggiungi al carrello</button></div></div></div>`;
@@ -355,7 +355,7 @@ window.addEventListener('hashchange',fromHash);
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
   /* senza cartella immagini online, mostra le icone di reparto */
   if(!CONFIG.immagini)imgOK=false;
-  $('#nItems').textContent=D.items.length.toLocaleString('it-IT');cats();
+  $('#nItems').textContent=D.items.filter(x=>x[6]!==2).length.toLocaleString('it-IT');cats();
   /* vetrina: solo articoli con foto, i mancanti sostituiti da articoli simili dello stesso reparto */
   const vt=D.vetrina.filter(i=>foto(D.items[i]));
   D.vetrina.filter(i=>!foto(D.items[i])).forEach(i=>{const a=D.items[i];let b=-1;
