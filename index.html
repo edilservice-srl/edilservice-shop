@@ -2,7 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icona-apple.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="EDILSERVICE">
+<script>/* aperto come app installata */if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&]app=1/.test(location.search))document.documentElement.classList.add("app")</script>
 <title>EDILSERVICE srl | Ferramenta ed edilizia a Magliano Sabina</title>
 <meta name="description" content="Il negozio di via Madonna Grande a Magliano Sabina, anche online: ferramenta, materiale edile, idraulica, elettrico, colori e giardino.">
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:url" content="https://shop.edilservice2k18.it/">
@@ -75,17 +79,17 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 /* card prodotto */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:18px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
-.card .ph{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;border:0;padding:0;width:100%}
-.ph img{width:100%;height:100%;object-fit:contain;background:#fff}
+.card .ph{position:relative;aspect-ratio:1;background:var(--soft);display:grid;place-items:center;border:0;padding:0;width:100%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .ph svg{width:46%;height:46%;opacity:.9}
 .card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font:600 15px/1.3 Inter,sans-serif;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .meta{font-size:13px;color:var(--mute)}
 .av{font-size:13px;font-weight:600;color:var(--ok)}.av.w{color:var(--warn)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
 .price{font:800 20px/1 Montserrat,sans-serif;white-space:nowrap}
 .price small{font:500 12px Inter,sans-serif;color:var(--mute)}
-.add{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;white-space:nowrap}
+.add{min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;white-space:nowrap}
 .add.done{background:var(--green);color:#fff}
 /* catalogo */
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
@@ -128,7 +132,7 @@ form input,form textarea{width:100%;min-height:46px;border:1px solid var(--line)
 .modal.on{display:block}
 @media(min-width:760px){.modal{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(860px,92vw);border-radius:20px}}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-.mgrid .ph{aspect-ratio:1;border-radius:16px;background:var(--soft);display:grid;place-items:center;overflow:hidden;cursor:zoom-in}
+.mgrid .ph{position:relative;aspect-ratio:1;border-radius:16px;background:var(--soft);display:grid;place-items:center;overflow:hidden;cursor:zoom-in}
 .mgrid .ph.zoom img{transform:scale(1.8);cursor:zoom-out}
 .mgrid .ph img{transition:transform .2s}
 .mgrid h3{font:800 22px/1.2 Montserrat,sans-serif;margin:4px 0 10px}
@@ -144,6 +148,26 @@ footer .strip{height:6px;background:var(--grad)}
 @media(max-width:600px){.shopfig figcaption a.via{position:static;display:block;border-radius:0;background:var(--ink);color:var(--bg);padding:12px 20px}.herogrid{grid-template-columns:1fr}.herogrid{gap:20px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile span{left:6px;bottom:6px;font-size:13px;padding:6px 9px}.shopfig{order:-1;border-radius:0;margin:calc(-1*clamp(28px,4vw,56px)) calc(-1*max(5vw,16px)) 0}.dove,.acts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .b{padding:10px}.price{font-size:17px}.add{padding:0 10px}.mgrid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.brand span.t{font-size:16px}.search button{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:1200px){.shopfig figcaption a.via{position:static;display:block;border-radius:0;background:var(--ink);color:var(--bg);padding:12px 20px}}
+/* invito a installare l'app */
+.getapp{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg)}
+.getapp img{width:56px;height:56px;border-radius:14px;flex:none;border:1px solid var(--line)}
+.getapp div{flex:1}.getapp strong{display:block;font:800 18px/1.2 Montserrat,sans-serif}.getapp span{color:var(--mute);font-size:15px}
+.getapp button{width:auto;padding:0 22px;flex:none}
+.steps{margin:0 0 6px;padding-left:22px;font-size:17px}.steps li{margin:10px 0}
+.offline{background:var(--warn);color:var(--bg);text-align:center;font-size:14px;font-weight:600;padding:8px 16px}
+/* solo dentro l'app: barra in basso e testata compatta */
+.tabs{display:none}
+.app .bar nav,.app .cartbtn,.app #app,.app .shopfig,.app .hero .lead{display:none}
+.app .herogrid{grid-template-columns:1fr}.app .hero.band{padding-block:20px}.app .hero h1{font-size:26px}
+.app header{padding-top:env(safe-area-inset-top)}
+.app body{padding-bottom:calc(64px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+.app .tabs{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{position:relative;height:64px;border:0;background:none;font-size:12px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs b{position:absolute;top:6px;left:calc(50% + 6px);background:var(--grad);color:#10261a;border-radius:20px;padding:0 6px;font-size:12px;line-height:18px}
+.app .toast{bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,220px)}.app .toast.on{transform:translate(-50%,0)}
+.app .df,.app .modal{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(max-width:600px){.getapp{flex-wrap:wrap}.getapp button{width:100%}}
 </style>
 </head>
 <body>
@@ -165,6 +189,7 @@ footer .strip{height:6px;background:var(--grad)}
   <button class="cartbtn" id="openCart" aria-label="Apri il carrello">Carrello <b id="cartCount">0</b></button>
 </div></header>
 
+<div class="offline" id="offline" role="status" hidden>Sei senza rete: prezzi e disponibilità potrebbero non essere aggiornati.</div>
 <main id="top">
 <section class="hero band"><div class="wrap herogrid">
   <div>
@@ -174,6 +199,11 @@ footer .strip{height:6px;background:var(--grad)}
     <ul class="perks"><li>Ritiro in negozio gratuito</li><li>Consegna in zona su preventivo</li><li><span id="nItems">—</span> articoli disponibili</li></ul>
   </div>
   <figure class="shopfig"><img src="facciata.jpg" width="1400" height="696" alt="Il negozio EDILSERVICE visto dal piazzale: edificio a due piani color mattone, magazzino e pallet di tegole"><figcaption><a class="via" href="https://www.google.com/maps/search/?api=1&amp;query=EDILSERVICE%20SRL%20Magliano%20Sabina&amp;query_place_id=ChIJ6b6oPqkZLxMR5P6CrFduxf0" target="_blank" rel="noopener">Via Madonna Grande 2, Magliano Sabina</a></figcaption></figure>
+</div></section>
+
+<section class="band" id="app" style="padding-bottom:0"><div class="wrap getapp">
+  <img src="icona-192.png" width="56" height="56" alt=""><div><strong>Porta il negozio sul telefono</strong><span>Installa l'app gratis: si apre con un tocco, senza passare dallo store.</span></div>
+  <button class="big" id="getApp">Installa l'app</button>
 </div></section>
 
 <section class="band" id="reparti"><div class="wrap">
@@ -187,7 +217,7 @@ footer .strip{height:6px;background:var(--grad)}
 </div></section>
 
 <section class="band" id="vetrina" style="background:var(--soft)"><div class="wrap">
-  <h2>In vetrina questa settimana</h2><p class="sub">Una selezione dal magazzino, si rinnova a ogni aggiornamento del catalogo.</p>
+  <h2>Pronti per l’inverno</h2><p class="sub">Riscaldamento, camino, antimuffa e lavoro al freddo: articoli disponibili in negozio.</p>
   <div class="grid" id="vet"></div>
 </div></section>
 
@@ -225,6 +255,13 @@ footer .strip{height:6px;background:var(--grad)}
 </aside>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName"></div>
+<nav class="tabs" aria-label="Menu dell'app">
+  <button data-tab="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Inizio</button>
+  <button data-tab="reparti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Reparti</button>
+  <button data-tab="cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg>Cerca</button>
+  <button data-tab="carrello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h10L21 7H7M10 20h.01M17 20h.01"/></svg>Carrello<b id="tabCount" hidden>0</b></button>
+  <button data-tab="dove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-6 7-9 7-12a7 7 0 1 0-14 0c0 3 2 6 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Negozio</button>
+</nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -279,7 +316,7 @@ function go(c,s){cur.c=c;cur.s=s??-1;cur.shown=24;$('#dep').value=c;render();
 /* carrello */
 const count=()=>Object.values(cart).reduce((a,b)=>a+b.q,0);
 const total=()=>Object.values(cart).reduce((a,b)=>a+b.q*b.p,0);
-function refreshBadges(){$('#cartCount').textContent=count();
+function refreshBadges(){$('#cartCount').textContent=$('#tabCount').textContent=count();$('#tabCount').hidden=!count();
   document.querySelectorAll('[data-add]').forEach(b=>{const it=D.items[+b.dataset.add],c=cart[it[0]];b.classList.toggle('done',!!c);b.textContent=c?'✓ '+c.q:'Aggiungi'})}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 function add(i,q=1){const it=D.items[i],k=it[0];cart[k]=cart[k]||{n:it[1]+(it[6]===2?' [su ordinazione]':''),p:it[4],u:it[5],q:0};cart[k].q+=q;save();refreshBadges();toast('Aggiunto: '+it[1].slice(0,40))}
@@ -308,8 +345,13 @@ function drawCart(){const ks=Object.keys(cart);
 let ord={};
 function orderText(){const L=Object.keys(cart).map(k=>{const c=cart[k];return `• ${c.q} x ${c.n} (cod. ${k}) = ${eur(c.p*c.q)}`});
   return `ORDINE ${ord.id} - EDILSERVICE\n\n${L.join('\n')}\n\nTotale: ${eur(total())} IVA inclusa\n\nCliente: ${ord.n}\nTelefono: ${ord.t}${ord.e?'\nEmail: '+ord.e:''}\n${ord.m==='consegna'?'Consegna a: '+ord.a+' (attendo costo trasporto)':'Ritiro in negozio'}${ord.no?'\nNote: '+ord.no:''}`}
-function openCart(){step='cart';drawCart();$('#drawer').classList.add('on');$('#veil').classList.add('on')}
-function closeAll(){$('#drawer').classList.remove('on');$('#modal').classList.remove('on');$('#veil').classList.remove('on')}
+function openCart(){step='cart';drawCart();$('#drawer').classList.add('on');$('#veil').classList.add('on');panOn()}
+/* il tasto Indietro del telefono chiude il pannello aperto invece di uscire */
+let pan=false;
+const panOn=()=>{if(!pan){pan=true;history.pushState({pan:1},'')}};
+function hidePan(){$('#drawer').classList.remove('on');$('#modal').classList.remove('on');$('#veil').classList.remove('on')}
+function closeAll(){hidePan();if(pan){pan=false;history.back()}}
+window.addEventListener('popstate',()=>{if(pan){pan=false;hidePan()}});
 function openItem(i){const it=D.items[i];
   $('#modal').innerHTML=`<div style="display:flex;justify-content:flex-end"><button class="x" data-close aria-label="Chiudi">×</button></div><div class="mgrid"><div class="ph" id="zoom" title="Tocca per ingrandire">${pic(it)}</div>
   <div><div class="meta">${esc(D.cats[it[2]])} › ${esc(D.subs[it[3]][1])}</div><h3 id="mName">${esc(it[1])}</h3>
@@ -318,11 +360,11 @@ function openItem(i){const it=D.items[i];
   <p class="price" style="font-size:30px;margin:16px 0">${eur(it[4])}${unit(it[5])}</p><p class="note">IVA inclusa</p>
   <div style="display:flex;gap:10px;align-items:center;margin-top:12px"><div class="qty"><button data-mq="-1" aria-label="Meno">−</button><input id="mq" inputmode="numeric" value="1" aria-label="Quantità"><button data-mq="1" aria-label="Più">+</button></div>
   <button class="big" style="flex:1" data-madd="${i}">Aggiungi al carrello</button></div></div></div>`;
-  $('#modal').classList.add('on');$('#veil').classList.add('on')}
+  $('#modal').classList.add('on');$('#veil').classList.add('on');panOn()}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,.ph,h3,.veil');if(!t)return;const d=t.dataset;
   if(d.add!==undefined)add(+d.add);
   else if(d.open!==undefined)openItem(+d.open);
-  else if(d.cat!==undefined)go(+d.cat);
+  else if(d.cat!==undefined){cur.q='';$('#q').value='';go(+d.cat)}
   else if(d.tile!==undefined){if(!D)return;cur.q='';$('#q').value='';go(+d.tile,d.tsub?D.subs.findIndex(x=>x[0]===+d.tile&&x[1]===d.tsub):-1)}
   else if(d.sub!==undefined){cur.s=+d.sub;cur.shown=24;render()}
   else if(d.madd!==undefined){add(+d.madd,Math.max(1,parseInt($('#mq').value)||1));closeAll()}
@@ -331,6 +373,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,.ph,h3,
   else if(d.rm!==undefined){delete cart[d.rm];save();drawCart();refreshBadges()}
   else if(d.close!==undefined||t.id==='veil'||t.id==='closeCart')closeAll();
   else if(t.id==='openCart')openCart();
+  else if(d.tab!==undefined)tab(d.tab);
+  else if(t.id==='getApp')getApp();
   else if(t.id==='zoom')t.classList.toggle('zoom');
   else if(t.id==='more'){cur.shown+=24;render()}
   else if(t.id==='toCheckout'){step='form';drawCart();$('#cf').addEventListener('change',()=>{$('#addrBox').hidden=$('#cf').mode.value!=='consegna'})}
@@ -350,9 +394,25 @@ let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{
 $('#dep').addEventListener('change',e=>{cur.c=+e.target.value;cur.s=-1;cur.shown=24;render()});
 $('#sort').addEventListener('change',e=>{cur.sort=e.target.value;render()});
 $('#heroSearch').addEventListener('submit',e=>{e.preventDefault();cur.q=$('#heroQ').value;$('#q').value=cur.q;go(-1)});
+/* app: menu in basso, installazione, uso senza rete */
+function tab(k){if(k==='carrello')return openCart();
+  if(k==='cerca'){cur.c=-1;cur.s=-1;$('#dep').value=-1;render();$('#catalogo').scrollIntoView();$('#q').focus({preventScroll:true});return}
+  if(k==='top')scrollTo({top:0,behavior:'smooth'});else $('#'+k).scrollIntoView({behavior:'smooth'})}
+let inst=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
+window.addEventListener('appinstalled',()=>{$('#app').hidden=true;toast('App installata: la trovi tra le tue app')});
+async function getApp(){if(inst){inst.prompt();await inst.userChoice;inst=null;return}
+  const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u);
+  const s=ios?['Tocca <strong>Condividi</strong> (il quadrato con la freccia).','Scorri e tocca <strong>Aggiungi alla schermata Home</strong>.','Conferma con <strong>Aggiungi</strong>.']
+    :and?['Tocca i <strong>tre puntini</strong> in alto a destra nel browser.','Tocca <strong>Aggiungi a schermata Home</strong> o <strong>Installa app</strong>.','Conferma con <strong>Installa</strong>.']
+    :['Apri <strong>shop.edilservice2k18.it</strong> dal telefono.','Tocca <strong>Installa l\'app</strong> e segui le indicazioni.'];
+  $('#modal').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="mName" style="margin:0">Installa l'app</h2><button class="x" data-close aria-label="Chiudi">×</button></div><ol class="steps">${s.map(x=>'<li>'+x+'</li>').join('')}</ol>`;
+  $('#modal').classList.add('on');$('#veil').classList.add('on');panOn()}
+const net=()=>{$('#offline').hidden=navigator.onLine};addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 function fromHash(){const h=location.hash.slice(1),i=SLUG.indexOf(h);if(i>=0)go(i);else if(h==='catalogo')go(-1)}
 window.addEventListener('hashchange',fromHash);
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;
   /* senza cartella immagini online, mostra le icone di reparto */
   if(!CONFIG.immagini)imgOK=false;
   $('#nItems').textContent=D.items.filter(x=>x[6]!==2).length.toLocaleString('it-IT');cats();
